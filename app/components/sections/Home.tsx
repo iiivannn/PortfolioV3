@@ -1,42 +1,19 @@
 "use client";
 
-import { useRef } from "react";
-import HeroGrid from "../ui/HeroGrid";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { MousePointer2 } from "lucide-react";
+import Image from "next/image";
 import { usePreloader } from "../Providers";
+
+import PatternWaves from "../ui/PatternWaves";
 
 export default function Home() {
   const preloaderDone = usePreloader();
-  const cursorRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     if (!preloaderDone) return;
 
-    let hasEnteredViewport = false;
     const tl = gsap.timeline();
-
-    const cursorXTo = gsap.quickTo(cursorRef.current, "x", {
-      duration: 0.08,
-      ease: "power2",
-    });
-    const cursorYTo = gsap.quickTo(cursorRef.current, "y", {
-      duration: 0.08,
-      ease: "power2",
-    });
-
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!hasEnteredViewport) {
-        hasEnteredViewport = true;
-        gsap.set(cursorRef.current, { x: e.clientX, y: e.clientY });
-        gsap.to(cursorRef.current, { opacity: 1, duration: 0.3 });
-      }
-      cursorXTo(e.clientX);
-      cursorYTo(e.clientY);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
 
     tl.fromTo(
       ".hero-annotation",
@@ -60,48 +37,108 @@ export default function Home() {
 
     tl.fromTo(
       ".hero-cta .btn",
-      { opacity: 0, x: 20 },
+      { opacity: 0, x: -20 },
       { opacity: 1, x: 0, ease: "power2.inOut", duration: 1 },
       "<0.35",
     );
 
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
+    gsap.fromTo(
+      ".hero-portrait-wrap",
+      { opacity: 0 },
+      { opacity: 1, duration: 1.5, delay: 0.5, ease: "power2.out" },
+    );
+
+    gsap.to(".hero-portrait-glow", {
+      opacity: () => gsap.utils.random(0.1, 0.32),
+      scale: () => gsap.utils.random(0.75, 1.35),
+      duration: 3,
+      ease: "sine.inOut",
+      repeat: -1,
+      repeatRefresh: true,
+    });
   }, [preloaderDone]);
 
   return (
     <>
-      <div className="cursor" ref={cursorRef}>
-        <MousePointer2
-          size={20}
-          fill="var(--color-accent-primary)"
-          stroke="var(--bg-primary)"
-          strokeWidth={1.5}
-        />
-      </div>
       <section className="hero-wrapper" id="home">
-        <HeroGrid />
+        {preloaderDone && (
+          <PatternWaves
+            className="hero-pattern-waves"
+            preset="mesh"
+            color="var(--color-text-primary)"
+            backgroundColor="transparent"
+            fade="edges"
+            interactive
+            cursorSize={50}
+            cursorStrength={1}
+            pattern="plus"
+            wave="ripple"
+            spacing={14}
+            markSize={0.7}
+            depth={0.95}
+            light={0}
+            shine={1}
+            contrast={1.45}
+            speed={0.4}
+            scale={0.9}
+            direction={320}
+            opacity={1}
+            fadeSize={0.5}
+            characters=".:-=+*#%@"
+            intro
+            paused={false}
+          />
+        )}
         <div className="hero-content">
           <div className="hero-annotation">
-            Web Designer &amp; Software Developer
+            Data Analyst, Front-End Developer
           </div>
           <h1 className="hero-title">
             <span className="hero-first">Ivan</span>
             <span className="hero-last">Abillon</span>
           </h1>
           <p className="hero-subtitle">
-            Building with intention. Designing for people.
+            Finding the story in the data.
+            <br />
+            Enabling data-informed decisions.
           </p>
+          <div className="hero-bottom">
+            <div className="hero-cta">
+              <a href="#works" className="btn btn-ghost">
+                View Works
+              </a>
+              <a
+                href="/resume/Ivan-Abillon-Data-Analyst-Resume.pdf"
+                download="Ivan-Abillon-Data-Analyst-Resume.pdf"
+                className="btn btn-primary"
+              >
+                Download Resume
+              </a>
+            </div>
+          </div>
         </div>
-        <div className="hero-bottom">
-          <div className="hero-cta">
-            <a href="#works" className="btn btn-ghost">
-              View Works
-            </a>
-            <a href="#contact" className="btn btn-primary">
-              Let&apos;s Talk
-            </a>
+        <div className="hero-image-column">
+          <div className="hero-portrait-wrap">
+            <div className="hero-portrait-glow-wrap" aria-hidden="true">
+              <div className="hero-portrait-glow" />
+            </div>
+            <Image
+              src="/portrait-transparent-bg.png"
+              alt="Portrait of Ivan Abillon"
+              fill
+              priority
+              loading="eager"
+              sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) 320px, (max-width: 1199px) 340px, 360px"
+              className="hero-portrait"
+            />
+            <Image
+              src="/portrait-transparent-bg.png"
+              alt=""
+              fill
+              aria-hidden="true"
+              sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) 320px, (max-width: 1199px) 340px, 360px"
+              className="hero-portrait-blur"
+            />
           </div>
         </div>
       </section>
