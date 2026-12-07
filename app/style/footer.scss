@@ -1,18 +1,23 @@
 @use "./breakpoints" as *;
 
 .footer {
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+.footer-inner {
   display: flex;
   flex-direction: column;
   padding: clamp(48px, 7vh, 88px) clamp(24px, 5vw, 80px) 0;
-  background-color: var(--bg-surface);
-  overflow: hidden;
+  max-width: 1400px;
+  margin-inline: auto;
 }
 
 .footer-upper {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: clamp(40px, 6vh, 64px);
+  margin-bottom: clamp(64px, 8vh, 96px);
 }
 
 .footer-tagline {
@@ -55,7 +60,7 @@
 
 .footer-headline {
   font-family: var(--font-heading);
-  font-size: var(--font-size-h1);
+  font-size: clamp(48px, 7vw, 120px);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-primary);
   line-height: 0.9;
@@ -110,14 +115,13 @@
   background: none;
   border: none;
   padding: 0;
-  cursor: none;
   text-align: left;
   overflow-wrap: break-word;
   word-break: break-word;
   transition: color var(--transition-fast);
 
   &:hover {
-    color: var(--color-text-primary);
+    color: var(--color-accent-warm);
   }
 }
 
