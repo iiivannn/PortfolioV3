@@ -42,8 +42,7 @@ export const metadata: Metadata = {
     default: "Ivan Abillon | Portfolio",
     template: "%s | Ivan Abillon",
   },
-  description:
-    "Hello, World! I'm Ivan, a frontend developer crafting interfaces where design meets function, one component at a time. I focus on building web experiences that are clean, intuitive, and responsive by design.",
+  description: "Hello, World! I'm Ivan, and welcome to my portfolio!",
   authors: [{ name: "Ivan Abillon", url: siteUrl }],
   creator: "Ivan Abillon",
   alternates: {
@@ -53,8 +52,7 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     title: "Ivan Abillon | Portfolio",
-    description:
-      "Portfolio of Ivan Abillon — frontend developer and web designer.",
+    description: "Portfolio of Ivan Abillon",
     siteName: "Ivan Abillon Portfolio",
     locale: "en_PH",
   },

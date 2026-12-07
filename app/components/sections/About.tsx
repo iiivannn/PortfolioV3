@@ -87,7 +87,7 @@ export default function About() {
             </p>
             <p className="about-description">
               With my professional experience in front-end development as well
-              as back-end development through personal projects, , I&apos;ve
+              as back-end development through personal projects, I&apos;ve
               built a solid technical foundation in creating industry-standard
               interfaces, troubleshooting technical problems, and translating
               business requirements into expected outputs. I&apos;m now

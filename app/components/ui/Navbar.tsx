@@ -61,9 +61,12 @@ export default function Navbar() {
         },
       });
 
+      const cleanupHoverListeners: Array<() => void> = [];
+
       document.querySelectorAll(".navbar-link").forEach((link) => {
         const original = link.querySelector(".original");
         const clone = link.querySelector(".clone");
+        if (!original || !clone) return;
 
         const splitOriginal = SplitText.create(original, { type: "chars" });
         const splitClone = SplitText.create(clone, { type: "chars" });
@@ -87,8 +90,17 @@ export default function Navbar() {
           0,
         );
 
-        link.addEventListener("mouseenter", () => tl.play());
-        link.addEventListener("mouseleave", () => tl.reverse());
+        const handleMouseEnter = () => tl.play();
+        const handleMouseLeave = () => tl.reverse();
+        link.addEventListener("mouseenter", handleMouseEnter);
+        link.addEventListener("mouseleave", handleMouseLeave);
+        cleanupHoverListeners.push(() => {
+          link.removeEventListener("mouseenter", handleMouseEnter);
+          link.removeEventListener("mouseleave", handleMouseLeave);
+          tl.kill();
+          splitOriginal.revert();
+          splitClone.revert();
+        });
       });
 
       gsap.fromTo(
@@ -96,6 +108,10 @@ export default function Navbar() {
         { opacity: 0, y: -20 },
         { opacity: 1, y: 0, duration: 0.8, ease: "power3" },
       );
+
+      return () => {
+        cleanupHoverListeners.forEach((cleanup) => cleanup());
+      };
     },
     { scope: navRef, dependencies: [preloaderDone] },
   );
@@ -297,7 +313,12 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <button className="navbar-theme" onClick={handleThemeToggle}>
+        <button
+          className="navbar-theme"
+          onClick={handleThemeToggle}
+          aria-label={`Switch to ${resolvedTheme === "light" ? "dark" : "light"} theme`}
+          title={`Switch to ${resolvedTheme === "light" ? "dark" : "light"} theme`}
+        >
           <div className="icon-container">
             <Sun />
             <Moon />
