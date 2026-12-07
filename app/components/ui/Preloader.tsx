@@ -73,7 +73,7 @@ export default function Preloader({
           <div key={index} className="image-wrapper" style={{ zIndex: index }}>
             <Image
               key={index}
-              src={`/preloader${index}.webp`}
+              src={`/preloader/preloader${index}.webp`}
               alt="Preloader Image"
               width={300}
               height={400}
