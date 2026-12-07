@@ -87,12 +87,6 @@
     gap: 0;
   }
 
-  &:hover,
-  &.is-active {
-    .cert-title {
-      color: var(--color-text-muted);
-    }
-  }
 }
 
 .cert-item-label {

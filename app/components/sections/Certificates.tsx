@@ -51,6 +51,19 @@ export default function Certificates() {
         </div>
 
         <a
+          href="https://www.skills.google/public_profiles/18228fdb-c49a-4094-bafa-6266ac650110/badges/29964649"
+          className={`cert-item${hoveredId === "bigquery" ? " is-active" : ""}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onMouseEnter={() => setHoveredId("bigquery")}
+          onMouseLeave={() => setHoveredId(null)}
+        >
+          <span className="cert-item-label">Google Cloud</span>
+          <h3 className="cert-title">BigQuery for Data Analysts</h3>
+          <span className="cert-item-year">2026</span>
+        </a>
+
+        <a
           href="https://certificates.cs50.io/91f8c7c2-22fc-4b69-b559-600e175819a6"
           className={`cert-item${hoveredId === "cs50" ? " is-active" : ""}`}
           target="_blank"
@@ -86,6 +99,11 @@ export default function Certificates() {
           src="/certs/CS50-certificate.webp"
           alt="CS50 Certificate"
           className={hoveredId === "cs50" ? "is-active" : ""}
+        />
+        <img
+          src="/certs/BigQuery-certificate.jpg"
+          alt="BigQuery for Data Analysts Certificate"
+          className={hoveredId === "bigquery" ? "is-active" : ""}
         />
         <img
           src="/certs/freeCodeCamp-certificate.webp"
