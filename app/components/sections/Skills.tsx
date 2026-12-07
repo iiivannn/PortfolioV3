@@ -29,7 +29,7 @@ export default function Skills() {
             speed: 0.5,
             revealDelay: 0.2,
           },
-          duration: 6,
+          duration: 3.5,
           scrollTrigger: {
             trigger: el,
             start: "top 100%",
@@ -49,7 +49,22 @@ export default function Skills() {
 
       <div className="skills-grid">
         <div className="skills-category">
-          <span className="skill-comment">Frontend</span>
+          <span className="skill-comment">Data Analytics</span>
+          <div className="skills-pills">
+            <span className="skill-pill">SQL</span>
+            <span className="skill-pill">Excel</span>
+            <span className="skill-pill">Power BI</span>
+            <span className="skill-pill">Tableau</span>
+            <span className="skill-pill">Prompt Engineering</span>
+            <span className="skill-pill">BigQuery</span>
+            <span className="skill-pill">MSSQL</span>
+            <span className="skill-pill">Git Version Control</span>
+            <span className="skill-pill">GitHub</span>
+          </div>
+        </div>
+
+        <div className="skills-category">
+          <span className="skill-comment">Web Development</span>
           <div className="skills-pills">
             <span className="skill-pill">HTML5</span>
             <span className="skill-pill">CSS3</span>
@@ -58,31 +73,13 @@ export default function Skills() {
             <span className="skill-pill">TypeScript</span>
             <span className="skill-pill">React</span>
             <span className="skill-pill">Next.js</span>
-            <span className="skill-pill">GSAP</span>
-          </div>
-        </div>
-
-        <div className="skills-category">
-          <span className="skill-comment">Backend</span>
-          <div className="skills-pills">
-            <span className="skill-pill">Node.js</span>
             <span className="skill-pill">Python</span>
             <span className="skill-pill">Flask</span>
             <span className="skill-pill">PostgreSQL</span>
             <span className="skill-pill">Prisma</span>
-            <span className="skill-pill">NextAuth</span>
-          </div>
-        </div>
-
-        <div className="skills-category">
-          <span className="skill-comment">Tools</span>
-          <div className="skills-pills">
-            <span className="skill-pill">VS Code</span>
-            <span className="skill-pill">Git</span>
-            <span className="skill-pill">GitHub</span>
+            <span className="skill-pill">Neon</span>
             <span className="skill-pill">Figma</span>
             <span className="skill-pill">Vercel</span>
-            <span className="skill-pill">Neon</span>
           </div>
         </div>
       </div>

@@ -42,7 +42,7 @@
   gap: clamp(32px, 5vw, 48px);
 
   @include bp.laptop {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
     border-top: 1px solid var(--color-border-soft);
   }
