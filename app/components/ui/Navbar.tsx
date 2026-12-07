@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,13 +14,23 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(SplitText);
 
 const navLinks = ["Home", "Works", "Portfolio", "Contact"];
+const subscribeToMount = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const isOpenRef = useRef(false);
+  const lastScrollDirectionRef = useRef(0);
   const [isOpen, setIsOpen] = useState(false);
+  const hasMounted = useSyncExternalStore(
+    subscribeToMount,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
   const { resolvedTheme, setTheme } = useTheme();
   const preloaderDone = usePreloader();
 
@@ -28,14 +38,25 @@ export default function Navbar() {
     () => {
       if (!preloaderDone) return;
 
+      lastScrollDirectionRef.current = 0;
       ScrollTrigger.create({
         trigger: document.body,
         start: "top top",
         end: "max",
         onUpdate: (self) => {
-          if (isOpenRef.current) return;
+          if (
+            isOpenRef.current ||
+            self.direction === 0 ||
+            self.direction === lastScrollDirectionRef.current
+          ) {
+            return;
+          }
+          lastScrollDirectionRef.current = self.direction;
           gsap.to(navRef.current, {
-            y: self.direction === 1 ? "-100%" : "0%",
+            y: self.direction === 1 ? "-160%" : "0%",
+            duration: 0.35,
+            ease: "power2.out",
+            overwrite: "auto",
           });
         },
       });
@@ -82,20 +103,124 @@ export default function Navbar() {
   const handleThemeToggle = () => {
     setTheme(resolvedTheme === "light" ? "dark" : "light");
   };
+  const lightThemeSelected = hasMounted && resolvedTheme === "light";
+  const darkThemeSelected = hasMounted && resolvedTheme === "dark";
 
   const toggleMenu = (open: boolean) => {
     isOpenRef.current = open;
     setIsOpen(open);
 
     if (!open) {
+      lastScrollDirectionRef.current = 0;
       gsap.to(navRef.current, { y: "0%" });
     }
 
-    gsap.to(drawerRef.current, { x: open ? "0%" : "-100%" });
-    gsap.to(backdropRef.current, {
-      opacity: open ? 1 : 0,
-      pointerEvents: open ? "auto" : "none",
+    const drawer = drawerRef.current;
+    const backdrop = backdropRef.current;
+    const lines = burgerRef.current?.querySelectorAll<HTMLElement>(".line");
+    const drawerLinks = drawer?.querySelectorAll<HTMLElement>(
+      ".navbar-drawer-link",
+    );
+
+    if (lines?.length === 3) {
+      const [top, middle, bottom] = Array.from(lines);
+      gsap.set(lines, { transformOrigin: "50% 50%" });
+      gsap.killTweensOf([top, middle, bottom]);
+
+      const iconTimeline = gsap.timeline();
+      if (open) {
+        iconTimeline
+          .to(top, { y: 7, duration: 0.26, ease: "power2.inOut" })
+          .to(bottom, { y: -7, duration: 0.26, ease: "power2.inOut" }, "<")
+          .to(middle, {
+            scaleX: 0,
+            autoAlpha: 0,
+            duration: 0.12,
+            ease: "power2.in",
+          })
+          .to(top, { rotation: 45, duration: 0.24, ease: "power2.out" }, "<")
+          .to(
+            bottom,
+            { rotation: -45, duration: 0.24, ease: "power2.out" },
+            "<",
+          );
+      } else {
+        iconTimeline
+          .to([top, bottom], {
+            rotation: 0,
+            duration: 0.16,
+            ease: "power2.inOut",
+          })
+          .to([top, bottom], {
+            y: 0,
+            duration: 0.16,
+            ease: "power2.out",
+          })
+          .to(
+            middle,
+            { scaleX: 1, autoAlpha: 1, duration: 0.12, ease: "power2.out" },
+            "<",
+          );
+      }
+    }
+
+    if (!drawer || !backdrop || !drawerLinks) return;
+
+    gsap.killTweensOf([drawer, backdrop, ...Array.from(drawerLinks)]);
+    if (open) gsap.set(backdrop, { pointerEvents: "auto" });
+
+    const menuTimeline = gsap.timeline({
+      onComplete: () => {
+        if (!open) gsap.set(backdrop, { pointerEvents: "none" });
+      },
     });
+
+    menuTimeline
+      .to(
+        drawer,
+        {
+          x: open ? "0%" : "-110%",
+          duration: open ? 0.55 : 0.42,
+          ease: open ? "power3.out" : "power2.in",
+        },
+        0,
+      )
+      .to(
+        backdrop,
+        {
+          opacity: open ? 1 : 0,
+          duration: open ? 0.35 : 0.3,
+          ease: open ? "power2.out" : "power2.in",
+        },
+        0,
+      );
+
+    if (open) {
+      menuTimeline.fromTo(
+        drawerLinks,
+        { x: -12, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.3,
+          stagger: 0.06,
+          ease: "power2.out",
+        },
+        0.18,
+      );
+    } else {
+      menuTimeline.to(
+        drawerLinks,
+        {
+          x: -8,
+          autoAlpha: 0,
+          duration: 0.14,
+          stagger: 0.025,
+          ease: "power1.in",
+        },
+        0,
+      );
+    }
   };
 
   const scrollToLink = (link: string) => {
@@ -136,16 +261,24 @@ export default function Navbar() {
 
   return (
     <>
-      <header ref={navRef} className="navbar">
+      <header ref={navRef} className={`navbar${isOpen ? " is-open" : ""}`}>
         <button
+          ref={burgerRef}
           className="navbar-burger"
           onClick={() => toggleMenu(!isOpen)}
           aria-label="Toggle menu"
           aria-expanded={isOpen}
         >
-          <span className="line"></span>
-          <span className="line"></span>
-          <span className="line"></span>
+          <svg
+            className="burger-icon"
+            viewBox="0 0 18 16"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect className="line" x="0" y="0" width="18" height="2" rx="1" />
+            <rect className="line" x="0" y="7" width="18" height="2" rx="1" />
+            <rect className="line" x="0" y="14" width="18" height="2" rx="1" />
+          </svg>
         </button>
 
         <div className="navbar-logo">IVAN ABILLON</div>
@@ -173,16 +306,6 @@ export default function Navbar() {
       </header>
 
       <div ref={drawerRef} className="navbar-drawer" aria-hidden={!isOpen}>
-        <div className="navbar-drawer-header">
-          <div className="navbar-logo">IVAN ABILLON</div>
-          <button
-            className="navbar-drawer-close"
-            onClick={() => toggleMenu(false)}
-            aria-label="Close menu"
-          >
-            &times;
-          </button>
-        </div>
         <nav className="navbar-drawer-links" aria-label="Mobile navigation">
           {navLinks.map((link) => (
             <a
@@ -195,12 +318,24 @@ export default function Navbar() {
             </a>
           ))}
         </nav>
-        <div className="navbar-drawer-theme">
-          <button className="navbar-theme" onClick={handleThemeToggle}>
-            <div className="icon-container">
-              <Sun />
-              <Moon />
-            </div>
+        <div
+          className="navbar-drawer-theme"
+          role="group"
+          aria-label="Color theme"
+        >
+          <button
+            className={`navbar-drawer-mode${lightThemeSelected ? " is-active" : ""}`}
+            onClick={() => setTheme("light")}
+            aria-pressed={lightThemeSelected}
+          >
+            Light
+          </button>
+          <button
+            className={`navbar-drawer-mode${darkThemeSelected ? " is-active" : ""}`}
+            onClick={() => setTheme("dark")}
+            aria-pressed={darkThemeSelected}
+          >
+            Dark
           </button>
         </div>
       </div>
