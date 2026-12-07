@@ -16,10 +16,6 @@
   padding: 0;
   -webkit-tap-highlight-color: transparent;
 
-  @media (hover: hover) and (pointer: fine) {
-    cursor: none;
-  }
-
   transition-property: background-color, border-color;
   transition-duration: 0.3s;
   transition-timing-function: ease;
@@ -37,6 +33,11 @@ body {
   background-color: var(--bg-primary);
   color: var(--color-text-primary);
   overflow-x: hidden;
+}
+
+main {
+  max-width: 1400px;
+  margin-inline: auto;
 }
 
 h1,
@@ -74,9 +75,4 @@ a {
   &:hover {
     color: var(--color-link-hover);
   }
-}
-
-a,
-button {
-  cursor: none;
 }

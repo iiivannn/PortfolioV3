@@ -59,8 +59,8 @@
   --orb-color-2: rgba(155, 95, 35, 0.08);
 
   --font-display: var(--font-display-var);
-  --color-accent-warm: #c4622d;
-  --color-accent-warm-subtle: rgba(196, 98, 45, 0.10);
+  --color-accent-warm: #f0805a;
+  --color-accent-warm-subtle: rgba(240, 128, 90, 0.14);
 }
 
 @media (prefers-color-scheme: light) {
@@ -68,10 +68,10 @@
     --bg-preloader: #dddbd3;
     --orb-color-1: rgba(120, 75, 25, 0.06);
     --orb-color-2: rgba(100, 65, 20, 0.04);
-    --bg-primary: #f5f4f0;
-    --bg-alt: #ebe9e3;
-    --bg-surface: #dddbd3;
-    --bg-surface-deep: #cfccc3;
+    --bg-primary: #e0ded7;
+    --bg-alt: #d8d6cf;
+    --bg-surface: #f2f0ea;
+    --bg-surface-deep: #d8d6cf;
     --color-text-primary: #0e0d0b;
     --color-text-muted: #5d5a54;
     --color-text-subtle: #94908a;
@@ -83,8 +83,8 @@
     --color-link-hover: #5d5a54;
     --navbar-theme-active: #c1beb7;
     --navbar-theme-icon: #111009;
-    --color-accent-warm: #b5521f;
-    --color-accent-warm-subtle: rgba(181, 82, 31, 0.08);
+    --color-accent-warm: #984b33;
+    --color-accent-warm-subtle: rgba(152, 75, 51, 0.1);
   }
 }
 
@@ -92,10 +92,10 @@
   --bg-preloader: #111009;
   --orb-color-1: rgba(120, 75, 25, 0.06);
   --orb-color-2: rgba(100, 65, 20, 0.04);
-  --bg-primary: #f5f4f0;
-  --bg-alt: #ebe9e3;
-  --bg-surface: #dddbd3;
-  --bg-surface-deep: #cfccc3;
+  --bg-primary: #e0ded7;
+  --bg-alt: #d8d6cf;
+  --bg-surface: #f2f0ea;
+  --bg-surface-deep: #d8d6cf;
   --color-text-primary: #0e0d0b;
   --color-text-muted: #5d5a54;
   --color-text-subtle: #94908a;
@@ -107,8 +107,8 @@
   --color-link-hover: #5d5a54;
   --navbar-theme-active: #c1beb7;
   --navbar-theme-icon: #111009;
-  --color-accent-warm: #b5521f;
-  --color-accent-warm-subtle: rgba(181, 82, 31, 0.08);
+  --color-accent-warm: #984b33;
+  --color-accent-warm-subtle: rgba(152, 75, 51, 0.1);
 }
 
 .dark {
@@ -130,4 +130,6 @@
   --navbar-theme-active: #f0ede4;
   --navbar-theme-icon: #111009;
   --navbar-theme-icon: #111009;
+  --color-accent-warm: #f0805a;
+  --color-accent-warm-subtle: rgba(240, 128, 90, 0.14);
 }
